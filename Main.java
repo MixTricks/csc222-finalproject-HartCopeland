@@ -1,13 +1,24 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Ring r = new Ring("James", "gold", "ruby", 1, 4.5, false, 1);
+        int orders = 0; //how many orders there are for rings.
+        ArrayList<Necklace> necklaces = new ArrayList<>();
+        ArrayList<Watch> watches = new ArrayList<>();
+        ArrayList<Ring> rings = new ArrayList<>();
 
-        Necklace n = new Necklace("Hope", "silver", "emerald", 2, 7, false, false);
+        Scanner sc = new Scanner();
 
-        Watch w = new Watch("Peter", "silver", "diamond", 10, false, false, "leather", 6);
-
-        r.displayDetails();
-        n.displayDetails();
-        w.displayDetails();
+        System.out.println("\nEmerald City Jeweler");
+        System.out.println("1. Add new order");
+        System.out.println("2. Add new watch order");
+        System.out.println("3. Add new ring order");
+        System.out.println("4. Display all orders");
+        System.out.println("5. Display certain order(s)");
+        System.out.println("0. Exit");
+        System.out.print("Enter your choice: ");
+        int choice = sc.nextInt();
+        sc.nextLine();
     }
 }
