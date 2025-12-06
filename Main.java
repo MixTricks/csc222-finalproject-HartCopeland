@@ -3,7 +3,10 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        int orders = 0; //how many orders there are for rings.
+        int necklaceOrders = 0; //how many orders there are for necklaces.
+        int watchOrders = 0; //How many orders there are for watches.
+        int ringOrders = 0; //how many orders there are for rings
+        int totalOrders = 0; //total orders
         ArrayList<Necklace> necklaces = new ArrayList<>();
         ArrayList<Watch> watches = new ArrayList<>();
         ArrayList<Ring> rings = new ArrayList<>();
@@ -44,17 +47,81 @@ public class Main {
                     boolean chain = sc.nextBoolean();
                     Necklace brand_necklace = new Necklace(customer, material, gem, amountGem, length, locket, chain);
                     necklaces.add(brand_necklace);
-                    orders = orders + 1;
+                    necklaceOrders = necklaceOrders + 1;
+                    totalOrders = totalOrders + 1;
                     System.out.println("Added new necklace!\n");
                     break;
                 case 2:
+                    //adds a new watch order
+                    System.out.print("Enter customer name: ");
+                    customer = sc.nextLine();
+                    System.out.print("Enter the metal material: ");
+                    material = sc.nextLine();
+                    System.out.print("Enter the gemstone: ");
+                    gem = sc.nextLine();
+                    System.out.print("Enter the amount of gems: ");
+                    amountGem = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Is it a smart watch?: ");
+                    boolean smart = sc.nextBoolean();
+                    System.out.print("Does it glow in the dark?: ");
+                    boolean glow = sc.nextBoolean();
+                    sc.nextLine();
+                    System.out.print("Enter strap material: ");
+                    String strapMaterial = sc.nextLine();
+                    System.out.print("Enter the length of the strap: ");
+                    double strapLength = sc.nextDouble();
+                    sc.nextLine();
+                    Watch brand_watch = new Watch(customer, material, gem, amountGem, smart, glow, strapMaterial, strapLength);
+                    watches.add(brand_watch);
+                    watchOrders = watchOrders + 1;
+                    totalOrders = totalOrders + 1;
+                    System.out.println("Added new watch!\n");
+                    break;
+                case 3:
+                    //adds a new ring order
+                    System.out.print("Enter customer name: ");
+                    customer = sc.nextLine();
+                    System.out.print("Enter the metal material: ");
+                    material = sc.nextLine();
+                    System.out.print("Enter the gemstone: ");
+                    gem = sc.nextLine();
+                    System.out.print("Enter the amount of gems: ");
+                    amountGem = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Enter the diameter of the ring: ");
+                    double diameter = sc.nextDouble();
+                    sc.nextLine();
+                    System.out.print("Is it a wedding ring?: ");
+                    boolean wedding = sc.nextBoolean();
+                    System.out.print("How many rings?: ");
+                    int ringAmount = sc.nextInt();
+                    sc.nextLine();
+                    Ring brand_ring = new Ring(customer, material, gem, amountGem, diameter, wedding, ringAmount);
+                    rings.add(brand_ring);
+                    ringOrders = ringOrders + 1;
+                    totalOrders = totalOrders + 1;
+                    System.out.println("Added new ring!\n");
+                    break;
+                case 4:
+                    //displays everything
                     int i = 0;
-                    while (i < orders) {
-                        necklaces.get(i).displayDetails();
-                        i = i + 1;
+                    while (i < totalOrders){
+                        if (necklaceOrders > i) {
+                            necklaces.get(i).displayDetails();
+                        }
+                        if (watchOrders > i) {
+                            watches.get(i).displayDetails();
+                        }
+                        if (ringOrders > i) {
+                            rings.get(i).displayDetails();
+                        }
+                        i = i +1;
                     }
                     break;
+                case 5:
 
+                    break;
                 case 0:
                     //exits the program
                     return;
