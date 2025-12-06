@@ -29,7 +29,7 @@ public class Main {
             switch (choice) {
                 case 1:
                     //adds a new necklace order
-                    System.out.print("Enter customer name: ");
+                    System.out.print("Enter customer name (First and last): ");
                     String customer = sc.nextLine();
                     System.out.print("Enter the metal material: ");
                     String material = sc.nextLine();
@@ -53,7 +53,7 @@ public class Main {
                     break;
                 case 2:
                     //adds a new watch order
-                    System.out.print("Enter customer name: ");
+                    System.out.print("Enter customer name (First and last): ");
                     customer = sc.nextLine();
                     System.out.print("Enter the metal material: ");
                     material = sc.nextLine();
@@ -80,7 +80,7 @@ public class Main {
                     break;
                 case 3:
                     //adds a new ring order
-                    System.out.print("Enter customer name: ");
+                    System.out.print("Enter customer name (First and last): ");
                     customer = sc.nextLine();
                     System.out.print("Enter the metal material: ");
                     material = sc.nextLine();
@@ -120,7 +120,33 @@ public class Main {
                     }
                     break;
                 case 5:
-
+                    System.out.print("Which customer order would you like to see?: ");
+                    String searchJewelry = sc.nextLine();
+                    boolean found = false;
+                    for (Necklace necklace : necklaces) {
+                        if (necklace.getCustomer().equalsIgnoreCase(searchJewelry)) {
+                            found = true;
+                            necklace.displayDetails();
+                            break;
+                        }
+                    }
+                    for (Watch watch : watches) {
+                        if (watch.getCustomer().equalsIgnoreCase(searchJewelry)) {
+                            found = true;
+                            watch.displayDetails();
+                            break;
+                        }
+                    }
+                    for (Ring ring : rings) {
+                        if (ring.getCustomer().equalsIgnoreCase(searchJewelry)) {
+                            found = true;
+                            ring.displayDetails();
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Sorry, no address found with that name.");
+                    }
                     break;
                 case 0:
                     //exits the program
