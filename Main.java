@@ -1,7 +1,15 @@
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    private static final String REPORTS_DIR = "src/data/reports"; //for storing data
     public static void main(String[] args) {
         int necklaceOrders = 0; //how many orders there are for necklaces.
         int watchOrders = 0; //How many orders there are for watches.
@@ -154,7 +162,33 @@ public class Main {
                         System.out.println("No data loaded.");
                         break;
                     }
-                    System.out.println("working");
+                    String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+                    Path outPath = Paths.get(REPORTS_DIR, "all_orders_report.txt");
+                    try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(outPath))) {
+                        out.printf("All Orders Report  (%s)%n", ts);
+                        out.println("---------------------------------------------------------------------------");
+                        i = 0;
+                        while (i < totalOrders){
+                            if (necklaceOrders > i) {
+                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-10.10s%n",
+                                        "Customer","Material","Gem","Amount","Length","Locket","Chain");
+                            }
+                            if (watchOrders > i) {
+                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-22.22s %-22.22s%n",
+                                        "Customer","Material","Gem","Amount","Smart","Glow","Strap Material","Strap Length");
+                            }
+                            if (ringOrders > i) {
+                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-10.10s%n",
+                                        "Customer","Material","Gem","Amount","Diameter","Wedding","Amount of Rings");
+                            }
+                            i = i +1;
+                        }
+                        out.println("---------------------------------------------------------------------------");
+                        out.println("Total orders: " + totalOrders);
+                        System.out.println("Saved report: " + outPath.toString());
+                    } catch (IOException e) {
+                        System.out.println("Error writing " + outPath + ": " + e.getMessage());
+                    }
                     break;
                 case 0:
                     //exits the program
