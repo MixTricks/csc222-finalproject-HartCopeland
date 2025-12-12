@@ -159,34 +159,54 @@ public class Main {
                     break;
                 case 6:
                     if (necklaces.isEmpty() && watches.isEmpty() && rings.isEmpty()) {
-                        System.out.println("No data loaded.");
+                        System.out.println("No data loaded."); //incase there is nothing in all of them. One must have something
                         break;
                     }
                     String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
                     Path outPath = Paths.get(REPORTS_DIR, "all_orders_report.txt");
+                    //main export method
+
                     try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(outPath))) {
                         out.printf("All Orders Report  (%s)%n", ts);
-                        out.println("---------------------------------------------------------------------------");
+                        out.println("----------------------------------------------------------------------------------------------------------------------------------------");
                         i = 0;
                         while (i < totalOrders){
                             if (necklaceOrders > i) {
-                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-10.10s%n",
-                                        "Customer","Material","Gem","Amount","Length","Locket","Chain");
+                                out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-10.10s%n",
+                                        "Customer","Material","Gem","Amount of Gems","Length","Locket","Chain");
+                                for (Necklace n : necklaces) {
+                                    out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-10.10s%n",
+                                            n.getCustomer(),n.getMaterial(),n.getGem(),n.getAmountGem(),n.getLength(),n.isLocket(),n.isChain());
+                                    necklaceOrders = 0;
+                                }
+                                out.println("----------------------------------------------------------------------------------------------------------------------------------------");
                             }
                             if (watchOrders > i) {
-                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-22.22s %-22.22s%n",
-                                        "Customer","Material","Gem","Amount","Smart","Glow","Strap Material","Strap Length");
+                                out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-22.22s %-22.22s%n",
+                                        "Customer","Material","Gem","Amount of Gems","Smart","Glow","Strap Material","Strap Length");
+                                for (Watch w: watches) {
+                                    out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-22.22s %-22.22s%n",
+                                            w.getCustomer(),w.getMaterial(),w.getGem(),w.getAmountGem(),w.isSmart(),w.isGlow(),w.getStrapMaterial(),w.getStrapLength());
+                                    watchOrders = 0;
+                                }
+                                out.println("----------------------------------------------------------------------------------------------------------------------------------------");
                             }
                             if (ringOrders > i) {
-                                out.printf("%-30.30s %-22.22s %10s %-10.10s %-10.10s %-10.10s %-10.10s%n",
-                                        "Customer","Material","Gem","Amount","Diameter","Wedding","Amount of Rings");
+                                out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-22.22s%n",
+                                        "Customer","Material","Gem","Amount of Gems","Diameter","Wedding","Amount of Rings");
+                                for (Ring r: rings) {
+                                    out.printf("%-30.30s %-10.10s %-10.10s %-22.22s %-10.10s %-10.10s %-22.22s%n",
+                                            r.getCustomer(),r.getMaterial(),r.getGem(),r.getAmountGem(),r.getDiameter(),r.isWedding(),r.getRingAmount());
+                                    ringOrders = 0;
+                                }
+                                out.println("----------------------------------------------------------------------------------------------------------------------------------------");
                             }
                             i = i +1;
                         }
-                        out.println("---------------------------------------------------------------------------");
                         out.println("Total orders: " + totalOrders);
                         System.out.println("Saved report: " + outPath.toString());
                     } catch (IOException e) {
+                        //catching any errors when making it.
                         System.out.println("Error writing " + outPath + ": " + e.getMessage());
                     }
                     break;

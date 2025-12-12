@@ -1,5 +1,12 @@
-All Orders Report  (2025-12-12 12:14)
----------------------------------------------------------------------------
-Customer                       Material                      Gem Amount     Length     Locket     Chain     
----------------------------------------------------------------------------
-Total orders: 1
+All Orders Report  (2025-12-12 13:02)
+----------------------------------------------------------------------------------------------------------------------------------------
+Customer                       Material   Gem        Amount of Gems         Length     Locket     Chain     
+James Copeland                 Gold       Ruby       3                      5.9        false      false     
+----------------------------------------------------------------------------------------------------------------------------------------
+Customer                       Material   Gem        Amount of Gems         Smart      Glow       Strap Material         Strap Length          
+Billy Jones                    Silver     Opal       2                      false      true       felt                   4.9                   
+----------------------------------------------------------------------------------------------------------------------------------------
+Customer                       Material   Gem        Amount of Gems         Diameter   Wedding    Amount of Rings       
+Jane Doe                       Copper     Diamond    1                      3.4        true       1                     
+----------------------------------------------------------------------------------------------------------------------------------------
+Total orders: 3
