@@ -150,6 +150,11 @@ public class Main {
                     }
                     break;
                 case 6:
+                    if (necklaces.isEmpty() && watches.isEmpty() && rings.isEmpty()) {
+                        System.out.println("No data loaded.");
+                        break;
+                    }
+                    System.out.println("working");
                     break;
                 case 0:
                     //exits the program
