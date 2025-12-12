@@ -20,6 +20,7 @@ public class Main {
             System.out.println("3. Add new ring order");
             System.out.println("4. Display all orders");
             System.out.println("5. Display certain order(s)");
+            System.out.println("6. Download existing data");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
@@ -120,7 +121,7 @@ public class Main {
                     }
                     break;
                 case 5:
-                    System.out.print("Which customer order would you like to see?: ");
+                    System.out.print("Which customer order would you like to see? (First and Last Name): ");
                     String searchJewelry = sc.nextLine();
                     boolean found = false;
                     for (Necklace necklace : necklaces) {
@@ -147,6 +148,8 @@ public class Main {
                     if (!found) {
                         System.out.println("Sorry, no address found with that name.");
                     }
+                    break;
+                case 6:
                     break;
                 case 0:
                     //exits the program
